@@ -472,6 +472,7 @@ DEPENDENCIES
   react_on_rails_pro!
   rubocop-rails-omakase
   selenium-webdriver
+  shakapacker (= 10.1)
   solid_cable
   solid_cache
   solid_queue

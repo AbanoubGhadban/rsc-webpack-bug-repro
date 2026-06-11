@@ -60,3 +60,5 @@ group :test do
 end
 gem "react_on_rails", path: "/Users/abanoub/react_on_rails/react_on_rails"
 gem "react_on_rails_pro", path: "/Users/abanoub/react_on_rails/react_on_rails_pro"
+
+gem "shakapacker", "= 10.1"
