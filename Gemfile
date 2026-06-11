@@ -58,3 +58,5 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
+gem "react_on_rails", path: "/Users/abanoub/react_on_rails/react_on_rails"
+gem "react_on_rails_pro", path: "/Users/abanoub/react_on_rails/react_on_rails_pro"
