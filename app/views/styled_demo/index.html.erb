@@ -1,0 +1,13 @@
+<h1>Styled Components Demo — React on Rails Pro</h1>
+
+<h2>1. SSR with Node Renderer (prerender: true)</h2>
+<%= react_component("StyledDemoClient", props: {}, prerender: true) %>
+
+<h2>2. CSR only (prerender: false)</h2>
+<%= react_component("StyledDemoClient", props: {}, prerender: false) %>
+
+<h2>3. RSC Streaming — 'use client' component</h2>
+<%= stream_react_component("StyledDemo") %>
+
+<h2>4. RSC Streaming — styled-components DIRECTLY in server component (no 'use client')</h2>
+<%= stream_react_component("StyledDemoServerStyled") %>

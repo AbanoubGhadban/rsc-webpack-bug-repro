@@ -1,5 +1,11 @@
 Rails.application.routes.draw do
   get 'hello_server', to: 'hello_server#index'
+  get 'styled_demo', to: 'styled_demo#index'
+
+  # FOUC Test routes - catch-all for client-side routing
+  get 'fouc_test', to: 'fouc_test#index'
+  get 'fouc_test/*all', to: 'fouc_test#index'
+
   rsc_payload_route
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

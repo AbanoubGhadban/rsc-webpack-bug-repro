@@ -1,10 +1,10 @@
-// The source code including full typescript support is available at: 
+// The source code including full typescript support is available at:
 // https://github.com/shakacode/react-on-rails-demo-ssr-hmr/blob/master/config/webpack/clientWebpackConfig.js
 
-const commonWebpackConfig = require('./commonWebpackConfig');
-const { config } = require('shakapacker');
-const { resolve } = require('path');
-const { RSCRspackPlugin } = require('react-on-rails-rsc/RspackPlugin');
+const commonWebpackConfig = require("./commonWebpackConfig");
+const { config } = require("shakapacker");
+const { resolve } = require("path");
+const { RSCRspackPlugin } = require("react-on-rails-rsc/RspackPlugin");
 
 const fallbackRscClientReferences = {
   directory: resolve(config.source_path),
@@ -26,34 +26,36 @@ const rscClientReferences = (() => {
   // bindings 'resolve' (from 'path') and 'config' (from 'shakapacker') are already
   // present — either pre-existing in the config or injected alongside this snippet by
   // the generator — so only extra helpers are pulled in here.
-  const { existsSync, readFileSync, statSync } = require('fs');
-  const { basename, isAbsolute, relative } = require('path');
+  const { existsSync, readFileSync, statSync } = require("fs");
+  const { basename, isAbsolute, relative } = require("path");
   const configuredRefsJson = process.env.RSC_MANIFEST_CLIENT_REFERENCES_JSON;
-  const configuredRegistrationEntry = process.env.REACT_ON_RAILS_RSC_REGISTRATION_ENTRY_PATH;
-  const defaultRefsJson = resolve('ssr-generated/rsc-client-references.json');
+  const configuredRegistrationEntry =
+    process.env.REACT_ON_RAILS_RSC_REGISTRATION_ENTRY_PATH;
+  const defaultRefsJson = resolve("ssr-generated/rsc-client-references.json");
   const defaultServerComponentRegistrationEntry = resolve(
     config.source_path,
     config.source_entry_path,
-    '../generated/server-component-registration-entry.js',
+    "../generated/server-component-registration-entry.js",
   );
-  const expectedServerComponentRegistrationEntry = 'server-component-registration-entry.js';
+  const expectedServerComponentRegistrationEntry =
+    "server-component-registration-entry.js";
   const excludedRegistrationEntryPathComponents = [
-    '.git',
-    'log',
-    'node_modules',
-    'public',
-    'spec',
-    'test',
-    'tmp',
-    'vendor',
+    ".git",
+    "log",
+    "node_modules",
+    "public",
+    "spec",
+    "test",
+    "tmp",
+    "vendor",
   ];
   const registrationEntryPathComponents = (entryPath) => {
     const rootRelativePath = relative(process.cwd(), entryPath);
     const scopedPath =
       rootRelativePath &&
-      rootRelativePath !== '..' &&
-      !rootRelativePath.startsWith('../') &&
-      !rootRelativePath.startsWith('..\\') &&
+      rootRelativePath !== ".." &&
+      !rootRelativePath.startsWith("../") &&
+      !rootRelativePath.startsWith("..\\") &&
       !isAbsolute(rootRelativePath)
         ? rootRelativePath
         : entryPath;
@@ -61,7 +63,8 @@ const rscClientReferences = (() => {
     return scopedPath.split(/[\\/]+/).filter(Boolean);
   };
   const validServerComponentRegistrationEntry = (entryPath) => {
-    if (basename(entryPath) !== expectedServerComponentRegistrationEntry) return false;
+    if (basename(entryPath) !== expectedServerComponentRegistrationEntry)
+      return false;
     if (
       registrationEntryPathComponents(entryPath).some((component) =>
         excludedRegistrationEntryPathComponents.includes(component),
@@ -79,7 +82,8 @@ const rscClientReferences = (() => {
   const serverComponentRegistrationEntry = (() => {
     if (configuredRegistrationEntry) {
       const configuredEntry = resolve(configuredRegistrationEntry);
-      if (validServerComponentRegistrationEntry(configuredEntry)) return configuredEntry;
+      if (validServerComponentRegistrationEntry(configuredEntry))
+        return configuredEntry;
     }
 
     return defaultServerComponentRegistrationEntry;
@@ -88,9 +92,11 @@ const rscClientReferences = (() => {
   const readManifestReferences = (refsJson) => {
     let payload;
     try {
-      payload = JSON.parse(readFileSync(refsJson, 'utf8'));
+      payload = JSON.parse(readFileSync(refsJson, "utf8"));
     } catch (err) {
-      throw new Error(`Failed to parse RSC client references manifest ${refsJson}: ${err.message}`);
+      throw new Error(
+        `Failed to parse RSC client references manifest ${refsJson}: ${err.message}`,
+      );
     }
     if (!Array.isArray(payload.refs)) {
       throw new Error(`Expected ${refsJson} to contain a refs array`);
@@ -103,12 +109,13 @@ const rscClientReferences = (() => {
     try {
       if (
         existsSync(serverComponentRegistrationEntry) &&
-        statSync(serverComponentRegistrationEntry).mtimeMs > statSync(refsJson).mtimeMs
+        statSync(serverComponentRegistrationEntry).mtimeMs >
+          statSync(refsJson).mtimeMs
       ) {
         console.warn(
           `[react_on_rails] ${refsJson} is older than the server component ` +
-            'registration entry; RSC client references may be stale. ' +
-            'Re-run bin/shakapacker-precompile-hook.',
+            "registration entry; RSC client references may be stale. " +
+            "Re-run bin/shakapacker-precompile-hook.",
         );
       }
     } catch {
@@ -124,7 +131,7 @@ const rscClientReferences = (() => {
     try {
       if (!existsSync(filePath)) return false;
 
-      const content = readFileSync(filePath, 'utf8');
+      const content = readFileSync(filePath, "utf8");
       return tokens.every((token) => content.includes(token));
     } catch {
       return false;
@@ -132,14 +139,17 @@ const rscClientReferences = (() => {
   };
 
   const rscConfigSupportsDiscovery = () => {
-    const rscWebpackConfig = resolve('config/webpack/rscWebpackConfig.js');
-    const precompileHook = resolve('bin/shakapacker-precompile-hook');
+    const rscWebpackConfig = resolve("config/webpack/rscWebpackConfig.js");
+    const precompileHook = resolve("bin/shakapacker-precompile-hook");
 
     return (
-      fileContainsAll(rscWebpackConfig, ['RSC_REFERENCE_DISCOVERY_BUILD', 'RSCReferenceDiscoveryPlugin']) &&
+      fileContainsAll(rscWebpackConfig, [
+        "RSC_REFERENCE_DISCOVERY_BUILD",
+        "RSCReferenceDiscoveryPlugin",
+      ]) &&
       fileContainsAll(precompileHook, [
-        'generate_rsc_manifest_client_references_if_needed',
-        'RSC_REFERENCE_DISCOVERY_BUILD',
+        "generate_rsc_manifest_client_references_if_needed",
+        "RSC_REFERENCE_DISCOVERY_BUILD",
       ])
     );
   };
@@ -155,7 +165,10 @@ const rscClientReferences = (() => {
     return readManifestReferences(resolvedRefsJson);
   }
 
-  if (process.env.RSC_REFERENCE_DISCOVERY_BUILD === 'true' || process.env.RSC_BUNDLE_ONLY === 'true') {
+  if (
+    process.env.RSC_REFERENCE_DISCOVERY_BUILD === "true" ||
+    process.env.RSC_BUNDLE_ONLY === "true"
+  ) {
     return [fallbackRscClientReferences];
   }
 
@@ -168,13 +181,15 @@ const rscClientReferences = (() => {
     if (!rscConfigSupportsDiscovery()) {
       console.warn(
         `[react_on_rails] Missing ${defaultRefsJson}, but this app's RSC webpack config ` +
-          'or precompile hook does not support manifest discovery yet; falling back to broad client ' +
-          'reference scan. Re-run rails g react_on_rails:rsc to update generated configs.',
+          "or precompile hook does not support manifest discovery yet; falling back to broad client " +
+          "reference scan. Re-run rails g react_on_rails:rsc to update generated configs.",
       );
       return [fallbackRscClientReferences];
     }
 
-    throw new Error(`Missing ${defaultRefsJson}. Run bin/shakapacker-precompile-hook before bin/shakapacker.`);
+    throw new Error(
+      `Missing ${defaultRefsJson}. Run bin/shakapacker-precompile-hook before bin/shakapacker.`,
+    );
   }
 
   return [fallbackRscClientReferences];
@@ -187,12 +202,40 @@ const configureClient = () => {
   // In case this entry is not deleted, a very strange "window" not found
   // error shows referring to window["webpackJsonp"]. That is because the
   // client config is going to try to load chunks.
-  delete clientConfig.entry['server-bundle'];
+  delete clientConfig.entry["server-bundle"];
 
   // Add React Server Components plugin for client bundle
   clientConfig.plugins.push(
-    new RSCRspackPlugin({ isServer: false, clientReferences: rscClientReferences }),
+    new RSCRspackPlugin({
+      isServer: false,
+      clientReferences: rscClientReferences,
+    }),
   );
+
+  // Configure splitChunks to create separate CSS files per async chunk
+  // and prevent CSS preloading
+  clientConfig.optimization = clientConfig.optimization || {};
+  clientConfig.optimization.splitChunks = {
+    ...clientConfig.optimization.splitChunks,
+    cacheGroups: {
+      ...((clientConfig.optimization.splitChunks || {}).cacheGroups || {}),
+      // Ensure each client component gets its own CSS chunk
+      pageRedStyles: {
+        name: "page-red-styles",
+        test: /PageRed.*\.css$/,
+        chunks: "all",
+        enforce: true,
+        priority: 100,
+      },
+      pageBlueStyles: {
+        name: "page-blue-styles",
+        test: /PageBlue.*\.css$/,
+        chunks: "all",
+        enforce: true,
+        priority: 100,
+      },
+    },
+  };
 
   return clientConfig;
 };

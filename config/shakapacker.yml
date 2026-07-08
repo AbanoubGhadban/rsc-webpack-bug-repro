@@ -146,6 +146,9 @@ test:
   # Do not share output paths when running `bin/dev` (HMR).
   public_output_path: packs-test
 
+  # Extract CSS to separate files for FOUC testing
+  extract_css: true
+
 production:
   <<: *default
 
