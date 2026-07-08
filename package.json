@@ -7,7 +7,6 @@
     "defaults"
   ],
   "dependencies": {
-    "@rspack/core": "2.0.8",
     "compression-webpack-plugin": "^12.0.0",
     "css-loader": "7.1.4",
     "css-minimizer-webpack-plugin": "8.0.0",
@@ -19,19 +18,22 @@
     "react-on-rails-pro-node-renderer": "17.0.0-rc.7",
     "react-on-rails-rsc": "19.2.1-rc.0",
     "react-router-dom": "^6.30.4",
-    "rspack-manifest-plugin": "5.2.2",
     "sass-loader": "^16.0.8",
     "shakapacker": "10.1.0",
     "style-loader": "4.0.0",
-    "styled-components": "^6.4.2"
+    "styled-components": "^6.4.2",
+    "terser-webpack-plugin": "^5.6.1",
+    "webpack": "^5.99.0",
+    "webpack-assets-manifest": "^5.2.1"
   },
   "devDependencies": {
-    "@rspack/cli": "2.0.8",
-    "@rspack/plugin-react-refresh": "2.0.2",
+    "@pmmmwh/react-refresh-webpack-plugin": "^0.5.15",
     "@swc/core": "1.15.41",
     "playwright": "^1.61.1",
     "react-refresh": "0.18.0",
-    "swc-loader": "0.2.7"
+    "swc-loader": "0.2.7",
+    "webpack-cli": "^6.0.0",
+    "webpack-dev-server": "^5.2.0"
   },
   "scripts": {
     "build": "RAILS_ENV=production NODE_ENV=production bin/shakapacker-precompile-hook && SHAKAPACKER_SKIP_PRECOMPILE_HOOK=true RAILS_ENV=production NODE_ENV=production bin/shakapacker",
